@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to AI in 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide" data-on="bgnet">
+  <canvas id="bgnet"></canvas>
+  <h1 style="z-index:1">Introduction to <span class="grad">AI</span> in 2026</h1>
+  <h3 style="z-index:1">focus on software engineering</h3>
+  <div class="kw" style="z-index:1;margin-top:4vh"><span>🧠 → 🤖 → 🧑‍💻 → 🫵</span></div>
+  <aside class="notes"><ul>
+    <li>Promise up front (say it): "At the end you will know how to get a senior software engineer for 20 dollars a month." Then: from the beginning.</li>
+    <li>Hello. Today: how computers try to copy the brain. Then: what AI can do for you in 2026.</li>
+    <li>Motto (say it at the end again): a senior software engineer at your service, who also read all of Wikipedia.</li>
+    <li>Title options: "Your Senior Engineer Is Waiting" · "AI 2026: From Neurons to Your Own Robot Engineer".</li>
+    <li>Keys: → / Space next · ← back · N notes · F fullscreen.</li>
+  </ul></aside>
+</section>
+
+<!-- 2 AI = ? -->
+<section class="slide">
+  <div class="tag">the beginning</div>
+  <h2>AI = <span class="grad">Artificial Intelligence</span></h2>
+  <div class="kw"><span>machines that think?</span><span>copy the brain</span><span>since 1950s</span></div>
+  <div class="kw frag"><span>today: <b class="cyan">LLM</b> = Large Language Model 🗣️</span></div>
+  <div class="papers sm">
+    <div class="pwrap" style="--r:-1.5deg"><div class="paper"><div class="pt">Computing Machinery and Intelligence</div><div class="pa">A. M. Turing · Mind</div><div class="py">1950</div></div></div>
+    <div class="pwrap" style="--r:1.2deg"><div class="paper"><div class="pt">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</div><div class="pa">J. McCarthy, M. L. Minsky, N. Rochester, C. E. Shannon</div><div class="py">1955</div></div></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Turing 1950: "Can machines think?" → the imitation game (Turing test).</li>
+    <li>McCarthy 1955 proposal: first use of the term "artificial intelligence". Workshop: summer 1956, Dartmouth.</li>
+    <li>Ask: who used ChatGPT this week? (Most hands go up.)</li>
+    <li>ChatGPT, Claude, Gemini = LLM = large language model. Its superpower: it understands language. Today we see how it works inside.</li>
+  </ul></aside>
+</section>
+
+<!-- 3 HUMAN NEURON -->
+<section class="slide">
+  <div class="tag">the original</div>
+  <h2>🧠 The human neuron</h2>
+  <svg viewBox="0 0 1000 400" style="width:80vw;height:50vh">
+    <defs><radialGradient id="soma"><stop offset="0" stop-color="#ff9be9"/><stop offset="1" stop-color="#b0249a"/></radialGradient></defs>
+    <g stroke="#ff7ee3" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M210,170 C170,120 140,90 80,55"/><path d="M150,105 L105,125"/><path d="M120,80 L110,40"/>
+      <path d="M205,232 C160,280 120,312 60,345"/><path d="M130,298 L85,275"/><path d="M100,325 L95,370"/>
+      <path d="M195,200 C150,200 100,190 40,200"/><path d="M90,193 L55,165"/>
+      <path d="M200,185 C165,150 130,160 70,135"/>
+    </g>
+    <path id="axon" d="M300,200 C400,200 500,212 650,200 S800,188 860,200" stroke="#ff7ee3" stroke-width="9" fill="none"/>
+    <g fill="#ffd9f6" opacity=".9">
+      <rect x="350" y="188" width="60" height="24" rx="12"/><rect x="430" y="192" width="60" height="24" rx="12"/>
+      <rect x="510" y="194" width="60" height="24" rx="12"/><rect x="590" y="191" width="60" height="24" rx="12"/><rect x="670" y="186" width="60" height="24" rx="12"/>
+    </g>
+    <g stroke="#ff7ee3" stroke-width="6" fill="none"><path d="M860,200 L935,140"/><path d="M860,200 L955,200"/><path d="M860,200 L935,262"/></g>
+    <g fill="#ffc23e"><circle cx="940" cy="136" r="11"/><circle cx="962" cy="200" r="11"/><circle cx="940" cy="266" r="11"/></g>
+    <circle cx="250" cy="200" r="58" fill="url(#soma)"/><circle cx="255" cy="196" r="20" fill="#5a0b4e"/>
+    <circle r="12" fill="#ffe873"><animateMotion dur="2.2s" repeatCount="indefinite" path="M40,200 C100,190 150,200 200,200 L300,200 C400,200 500,212 650,200 S800,188 860,200 L955,200"/></circle>
+    <circle r="9" fill="#ffe873"><animateMotion dur="2.2s" begin=".7s" repeatCount="indefinite" path="M80,55 C140,90 170,120 210,170 L250,200 L300,200 C400,200 500,212 650,200 S800,188 860,200 L935,140"/></circle>
+    <g fill="#eef2ff" font-size="26" font-weight="700">
+      <text x="20" y="28">dendrites · in</text><text x="190" y="300">soma · sum</text>
+      <text x="470" y="160">axon · out</text><text x="800" y="320">synapse · strength</text>
+    </g>
+  </svg>
+  <div class="kw"><span>~86 billion neurons</span><span>~100 trillion synapses</span><span>⚡ fire / don't fire</span></div>
+  <aside class="notes"><ul>
+    <li>Dendrites collect signals. Soma adds them. If the sum is big enough, the neuron fires.</li>
+    <li>Axon carries the spike. Synapses: connection strength. Learning = synapses change strength.</li>
+    <li>86 billion neurons (Azevedo et al., 2009). Synapses: estimate ~100 trillion.</li>
+  </ul></aside>
+</section>
+
+<!-- 4 ARTIFICIAL NEURON -->
+<section class="slide">
+  <div class="tag">the copy</div>
+  <h2>🤖 The artificial neuron</h2>
+  <div class="row">
+    <svg viewBox="0 0 1000 400" style="width:36vw;height:40vh">
+      <g stroke="#3ee6ff" stroke-width="5">
+        <line id="l1" x1="130" y1="90" x2="440" y2="200"/><line x1="130" y1="200" x2="440" y2="200"/><line x1="130" y1="310" x2="440" y2="200"/>
+        <line x1="560" y1="200" x2="660" y2="200"/><line x1="800" y1="200" x2="870" y2="200"/>
+      </g>
+      <g fill="#121a3a" stroke="#3ee6ff" stroke-width="5"><circle cx="100" cy="90" r="38"/><circle cx="100" cy="200" r="38"/><circle cx="100" cy="310" r="38"/></g>
+      <g fill="#eef2ff" font-size="30" text-anchor="middle" font-weight="700"><text x="100" y="100">x₁</text><text x="100" y="210">x₂</text><text x="100" y="320">x₃</text></g>
+      <g fill="#ffc23e" font-size="30" font-weight="800"><text x="260" y="120">w₁</text><text x="260" y="190">w₂</text><text x="260" y="295">w₃</text></g>
+      <circle cx="500" cy="200" r="62" fill="#ff4fd833" stroke="#ff4fd8" stroke-width="5"/><text x="500" y="222" fill="#fff" font-size="64" text-anchor="middle">Σ</text>
+      <rect x="660" y="140" width="140" height="120" rx="16" fill="#ffffff10" stroke="#9b7bff" stroke-width="4"/>
+      <path d="M680,235 L730,235 L730,165 L780,165" stroke="#9b7bff" stroke-width="7" fill="none"/>
+      <circle cx="910" cy="200" r="40" fill="#4dff9a33" stroke="#4dff9a" stroke-width="5"/><text x="910" y="212" fill="#fff" font-size="32" text-anchor="middle" font-weight="700">y</text>
+      <g fill="#ffe873">
+        <circle r="10"><animateMotion dur="1.8s" repeatCount="indefinite" path="M130,90 L440,200 L870,200"/></circle>
+        <circle r="10"><animateMotion dur="1.8s" begin=".3s" repeatCount="indefinite" path="M130,200 L440,200 L870,200"/></circle>
+        <circle r="10"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M130,310 L440,200 L870,200"/></circle>
+      </g>
+    </svg>
+    <div class="papers sm">
+      <div class="pwrap" style="--r:-1deg"><div class="paper"><div class="pt">A Logical Calculus of the Ideas Immanent in Nervous Activity</div><div class="pa">W. S. McCulloch, W. Pitts</div><div class="py">1943</div></div></div>
+      <div class="pwrap" style="--r:1.5deg"><div class="paper"><div class="pt">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</div><div class="pa">F. Rosenblatt</div><div class="py">1958</div></div></div>
+    </div>
+  </div>
+  <div class="kw"><span>inputs × weights</span><span>sum</span><span>fire?</span></div>
+  <aside class="notes"><ul>
+    <li>Numbers in (x). Each has a weight (w) = synapse strength.</li>
+    <li>Multiply, add, then a threshold: output 1 or 0.</li>
+    <li>1943: the first math model of a neuron. 1958: the Perceptron, the first neuron that learns weights from examples.</li>
+  </ul></aside>
+</section>
+
+<!-- 5 NETWORK + DEEP -->
+<section class="slide" data-on="mlp" data-layers="3,6,6,6,6,2">
+  <div class="tag">connect many</div>
+  <h2>Neural network · <span class="grad">deep = many layers</span></h2>
+  <div class="row">
+    <canvas class="net" style="width:36vw;height:46vh"></canvas>
+    <div class="papers sm">
+      <div class="pwrap" style="--r:1deg"><div class="paper"><div class="pt">Learning representations by back-propagating errors</div><div class="pa">D. E. Rumelhart, G. E. Hinton, R. J. Williams · Nature</div><div class="py">1986</div></div></div>
+      <div class="pwrap" style="--r:-1.2deg"><div class="paper"><div class="pt">ImageNet Classification with Deep Convolutional Neural Networks</div><div class="pa">A. Krizhevsky, I. Sutskever, G. E. Hinton</div><div class="py">2012</div></div></div>
+    </div>
+  </div>
+  <div class="kw"><span>1 line = 1 weight</span><span>🖼️ cat or dog?</span><span>🎮 GPU + 💾 big data</span></div>
+  <aside class="notes"><ul>
+    <li>Many neurons in layers. Each line = one weight (one number). Deep = many layers.</li>
+    <li>1986: backpropagation, the way to train many layers (more later).</li>
+    <li>2012: AlexNet recognizes cat vs dog vs 1,000 classes much better than all others. Trained on 2 gaming GPUs.</li>
+    <li>GPU = graphics card chip: does thousands of small calculations at the same time.</li>
+  </ul></aside>
+</section>
+
+<!-- 13 TOKENS = NUMBERS -->
+<section class="slide">
+  <div class="tag">tokenizer · GPT-4o (o200k_base)</div>
+  <h2>Text → <span class="grad">numbers</span></h2>
+  <div class="msg u" style="font-size:2.4vw">How many r's are in strawberry?</div>
+  <div style="font-size:4vw">⬇</div>
+  <div class="chips">
+    <div class="chip"><b>How</b><i>5299</i></div><div class="chip" style="animation-delay:.1s"><b> many</b><i>1991</i></div>
+    <div class="chip" style="animation-delay:.2s"><b> r</b><i>428</i></div><div class="chip" style="animation-delay:.3s"><b>'s</b><i>885</i></div>
+    <div class="chip" style="animation-delay:.4s"><b> are</b><i>553</i></div><div class="chip" style="animation-delay:.5s"><b> in</b><i>306</i></div>
+    <div class="chip" style="animation-delay:.6s;--c:#ff4fd833;--cb:#ff4fd8"><b> strawberry</b><i>101830</i></div><div class="chip" style="animation-delay:.7s"><b>?</b><i>30</i></div>
+  </div>
+  <div class="kw"><span>8 tokens</span><span>token = piece of text</span><span>token = number</span></div>
+  <div class="src">real output of tiktoken, o200k_base</div>
+  <aside class="notes"><ul>
+    <li>Token = kousek textu = a piece of text. Each piece has a number.</li>
+    <li>Real output of the OpenAI tokenizer for GPT-4o.</li>
+    <li>The space is part of the token: " many", " are".</li>
+    <li>The model only gets: 5299, 1991, 428, 885, 553, 306, 101830, 30.</li>
+  </ul></aside>
+</section>
+
+<!-- 15 STRAWBERRY -->
+<section class="slide">
+  <div class="tag">why counting letters can be hard</div>
+  <div class="row" style="gap:5vw">
+    <div class="col">
+      <div class="big">🍓</div>
+      <div class="chips"><div class="chip"><b>st</b><i>302</i></div><div class="chip" style="animation-delay:.2s"><b>raw</b><i>1618</i></div><div class="chip" style="animation-delay:.4s"><b>berry</b><i>19772</i></div></div>
+      <div class="dim" style="font-size:1.6vw">"strawberry"</div>
+      <div class="chips" style="margin-top:2vh"><div class="chip" style="animation-delay:.6s;--c:#ff4fd833;--cb:#ff4fd8"><b> strawberry</b><i>101830</i></div></div>
+      <div class="dim" style="font-size:1.6vw">" strawberry" (with space)</div>
+    </div>
+    <div class="col">
+      <div class="msg u">How many r's are in strawberry?</div>
+      <div class="msg a">There are 2 r's in "strawberry". 🤖</div>
+      <div class="stamp">confidently wrong</div>
+    </div>
+  </div>
+  <div class="kw"><span>model sees 101830</span><span>not s-t-r-a-w-b-e-r-r-y</span></div>
+  <aside class="notes"><ul>
+    <li>Famous 2024 bug: models said "2 r's" (correct: 3). Today models usually get it right (they spell it out or run code), but the reason is a good lesson.</li>
+    <li>Reason: the model never sees letters. It sees the number 101830.</li>
+    <li>Same word, two splits: with space = 1 token, without space = 3 tokens.</li>
+    <li>Modern models can now spell it out step by step or run code to count.</li>
+  </ul></aside>
+</section>
+
+<!-- 14 VOCAB + CZECH -->
+<section class="slide">
+  <div class="tag">vocabulary · Czech · emoji</div>
+  <h2>How many <span class="grad">different tokens?</span></h2>
+  <div class="bars">
+    <div class="bar"><span class="t">GPT-2 · 2019</span><div class="f" style="--w:19.2%"></div><span class="n">50,257</span></div>
+    <div class="bar"><span class="t">GPT-4 · 2023</span><div class="f" style="--w:38.3%"></div><span class="n">100,277</span></div>
+    <div class="bar"><span class="t">Kimi K3 · 2026</span><div class="f" style="--w:62.5%"></div><span class="n">163,840</span></div>
+    <div class="bar"><span class="t">GPT-4o · 2024</span><div class="f" style="--w:76.3%"></div><span class="n">200,019</span></div>
+  </div>
+  <div class="col frag" style="gap:1.2vh">
+    <div class="chips sm"><div class="chip"><b>Hello</b></div><div class="chip"><b>,</b></div><div class="chip"><b> how</b></div><div class="chip"><b> are</b></div><div class="chip"><b> you</b></div><div class="chip"><b>?</b></div><span class="green" style="font-size:2.6vw;align-self:center;margin-left:1vw">6</span></div>
+    <div class="chips sm"><div class="chip"><b>A</b></div><div class="chip"><b>ho</b></div><div class="chip"><b>j</b></div><div class="chip"><b>,</b></div><div class="chip"><b> jak</b></div><div class="chip"><b> se</b></div><div class="chip"><b> má</b></div><div class="chip"><b>š</b></div><div class="chip"><b>?</b></div><span class="amber" style="font-size:2.6vw;align-self:center;margin-left:1vw">9</span>
+      <span style="font-size:2.6vw;align-self:center;margin-left:3vw">🍓 = 2 tokens</span></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Vocabulary = list of all text pieces the model knows. Each has an ID number. More pieces ≠ more knowledge.</li>
+    <li>Same question: English 6 tokens, Czech 9 tokens (GPT-4o). You pay per token → Czech costs more.</li>
+    <li>Even emoji are cut into pieces: 🍓 = 2 tokens (bytes).</li>
+    <li>Sources: tiktoken (GPT-2, GPT-4, GPT-4o); official config (Kimi K3).</li>
+  </ul></aside>
+</section>
+
+<!-- 16b EMBEDDING = BRIDGE -->
+<section class="slide">
+  <div class="tag">inside every LLM · step 1</div>
+  <h2>Token → <span class="grad">vector</span></h2>
+  <div class="row" style="gap:2.5vw">
+    <div class="chips"><div class="chip" style="--c:#ff4fd833;--cb:#ff4fd8"><b> strawberry</b><i>101830</i></div></div>
+    <div style="font-size:4vw">→</div>
+    <div class="col" style="gap:.6vh">
+      <div class="etab"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      <span class="lbl">📒 table: 1 row per token<br>learned in training</span>
+    </div>
+    <div style="font-size:4vw">→</div>
+    <div class="col" style="gap:1vh"><div class="vec"></div><span class="lbl">vector = thousands of numbers<br>→ into layer 1</span></div>
+  </div>
+  <div class="kw frag"><span>idea from 🇨🇿 Tomáš Mikolov · 2013</span></div>
+  <aside class="notes"><ul>
+    <li>The bridge: a token ID (101830) is just an address. The model looks up row 101830 in a big table.</li>
+    <li>That row = a vector (Kimi K3: 7,168 numbers). This vector goes into layer 1 (the matrix multiplication from before).</li>
+    <li>The table is learned in training, like all other weights. The idea "word = vector with meaning" comes from Mikolov (next slide).</li>
+  </ul></aside>
+</section>
+
+<!-- 17 MIKOLOV + FORMULA -->
+<section class="slide">
+  <div class="tag">🇨🇿 Tomáš Mikolov · VUT Brno → Google</div>
+  <div class="papers sm">
+    <div class="pwrap" style="--r:-1deg"><div class="paper"><div class="pt">Recurrent neural network based language model</div><div class="pa">T. Mikolov, M. Karafiát, L. Burget, J. Černocký, S. Khudanpur</div><div class="py">2010</div></div></div>
+    <div class="pwrap" style="--r:1deg"><div class="paper"><div class="pt">Efficient Estimation of Word Representations in Vector Space</div><div class="pa">T. Mikolov, K. Chen, G. Corrado, J. Dean</div><div class="py">2013</div></div></div>
+  </div>
+  <div class="mono frag" data-f="1" style="font-size:5vw;font-weight:800">king − man + woman ≈ <span class="pink frag" data-f="2">queen</span></div>
+  <div class="kw frag" data-f="2"><span>král − muž + žena ≈ královna 👑</span><span>vector = list of numbers</span></div>
+  <aside class="notes"><ul>
+    <li>2010, Brno (VUT FIT): Mikolov's neural network predicts the next word. Exactly the task of every LLM today.</li>
+    <li>2013, Google: word2vec. Each word = vector (list of numbers). Similar meaning → similar numbers. Today: the token table from the previous slide.</li>
+    <li>Formula: take vector "king", subtract "man", add "woman". The nearest word is "queen" (≈ = nearest, not identical). Checked on real GloVe vectors: similarity 0.86. Also works: paris − france + czech ≈ prague.</li>
+  </ul></aside>
+</section>
+
+<!-- 18 VECTOR ARITHMETIC -->
+<section class="slide" data-on="vecs">
+  <div class="tag">math with meaning</div>
+  <div class="row" style="gap:4vw">
+    <div class="col"><svg class="vp1" viewBox="0 0 520 440" style="width:38vw;height:50vh"></svg><div class="mono" style="font-size:2.3vw">king − man + woman ≈ <b class="pink">queen</b></div></div>
+    <div class="col"><svg class="vp2" viewBox="0 0 520 440" style="width:38vw;height:50vh"></svg><div class="mono" style="font-size:2.3vw">paris − france + czech ≈ <b class="pink">prague</b></div></div>
+  </div>
+  <div class="src">real GloVe vectors · nearest word: queen 0.86 · prague 0.81 · 2D view = projection on 2 meaning axes</div>
+  <aside class="notes"><ul>
+    <li>Take king. Remove "man". Add "woman". Nearest word: queen (similarity 0.86).</li>
+    <li>Paris − France + Czech → Prague (0.81). Computed live on real vectors, not invented.</li>
+    <li>The 2D picture: 50 numbers squeezed onto 2 axes (male→female, common→royal; country→capital).</li>
+  </ul></aside>
+</section>
+
+<!-- 7a LAYER = MATRIX -->
+<section class="slide">
+  <div class="tag">from neurons to tables</div>
+  <h2>1 layer = 1 <span class="grad">table of weights</span></h2>
+  <svg viewBox="0 0 1000 420" style="width:86vw;height:52vh">
+    <g class="ga"><animate attributeName="opacity" values="1;1;.15;.15;1" keyTimes="0;.45;.5;.95;1" dur="5s" repeatCount="indefinite"/>
+      <g stroke="#3ee6ff" stroke-width="6"><line x1="110" y1="80" x2="350" y2="140"/><line x1="110" y1="210" x2="350" y2="140"/><line x1="110" y1="340" x2="350" y2="140"/></g>
+      <g fill="#3ee6ff" font-size="34" font-weight="800"><text x="205" y="88">0.5</text><text x="225" y="168">1</text><text x="190" y="250">0</text></g>
+      <rect x="690" y="88" width="120" height="290" rx="14" fill="#3ee6ff22" stroke="#3ee6ff" stroke-width="4"/>
+    </g>
+    <g class="gb"><animate attributeName="opacity" values=".15;.15;1;1;.15" keyTimes="0;.45;.5;.95;1" dur="5s" repeatCount="indefinite"/>
+      <g stroke="#ff4fd8" stroke-width="6"><line x1="110" y1="80" x2="350" y2="280"/><line x1="110" y1="210" x2="350" y2="280"/><line x1="110" y1="340" x2="350" y2="280"/></g>
+      <g fill="#ff4fd8" font-size="34" font-weight="800"><text x="250" y="215">−1</text><text x="215" y="282">0.5</text><text x="215" y="350">2</text></g>
+      <rect x="830" y="88" width="120" height="290" rx="14" fill="#ff4fd822" stroke="#ff4fd8" stroke-width="4"/>
+    </g>
+    <g fill="#121a3a" stroke="#eef2ff" stroke-width="5"><circle cx="80" cy="80" r="38"/><circle cx="80" cy="210" r="38"/><circle cx="80" cy="340" r="38"/></g>
+    <circle cx="380" cy="140" r="40" fill="#121a3a" stroke="#3ee6ff" stroke-width="6"/><circle cx="380" cy="280" r="40" fill="#121a3a" stroke="#ff4fd8" stroke-width="6"/>
+    <g fill="#eef2ff" font-size="36" font-weight="800" text-anchor="middle"><text x="80" y="92">x₁</text><text x="80" y="222">x₂</text><text x="80" y="352">x₃</text><text x="380" y="152">A</text><text x="380" y="292">B</text></g>
+    <text x="540" y="245" font-size="80" fill="#ffc23e" text-anchor="middle">⇔</text>
+    <g font-size="38" font-weight="800" text-anchor="middle"><text x="750" y="65" fill="#3ee6ff">A</text><text x="890" y="65" fill="#ff4fd8">B</text></g>
+    <g font-size="32" fill="#8b95c9" text-anchor="end"><text x="670" y="150">x₁</text><text x="670" y="245">x₂</text><text x="670" y="340">x₃</text></g>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="40" font-weight="700" text-anchor="middle">
+      <g fill="#3ee6ff"><text x="750" y="150">0.5</text><text x="750" y="245">1</text><text x="750" y="340">0</text></g>
+      <g fill="#ff4fd8"><text x="890" y="150">−1</text><text x="890" y="245">0.5</text><text x="890" y="340">2</text></g>
+    </g>
+  </svg>
+  <div class="kw"><span>1 line = 1 weight</span><span>1 column = 1 neuron</span><span>1 layer = 1 matrix</span></div>
+  <aside class="notes"><ul>
+    <li>Same small network, written two ways. Left: picture. Right: table (matrix).</li>
+    <li>Each line has a weight. All lines into neuron A = column A. All lines into B = column B.</li>
+    <li>Big model = many big tables. Kimi K3: 93 layers, 7,168 numbers wide.</li>
+  </ul></aside>
+</section>
+
+<!-- 7 INFERENCE = MATMUL -->
+<section class="slide">
+  <div class="tag">inference</div>
+  <h2>Inference = <span class="grad">multiply numbers</span></h2>
+  <div class="mm mono">
+    <div>[ 2  1  3 ]</div><div>×</div>
+    <table class="vtable" style="font-size:3vw"><tr><td class="m c1">0.5</td><td class="m c2">−1</td></tr><tr><td class="m c1">1</td><td class="m c2">0.5</td></tr><tr><td class="m c1">0</td><td class="m c2">2</td></tr></table>
+    <div>=</div>
+    <div>[ <span class="frag cyan" data-f="1">2</span>  <span class="frag pink" data-f="2">4.5</span> ]</div>
+    <div class="lbl">📥 input<br>x₁ x₂ x₃</div><div></div><div class="lbl">🏋️ weights<br>trained, then fixed</div><div></div><div class="lbl">📤 output A B<br>→ next layer</div>
+  </div>
+  <div class="mono frag" style="font-size:2.2vw" data-f="1">A = 2·0.5 + 1·1 + 3·0 = <b class="cyan">2</b></div>
+  <div class="mono frag" style="font-size:2.2vw" data-f="2">B = 2·(−1) + 1·0.5 + 3·2 = <b class="pink">4.5</b></div>
+  <div class="mono frag" style="font-size:2.2vw" data-f="3">token → ×W₁ → ×W₂ → ×W₃ → … → ×W₉₃ → next token</div>
+  <div class="kw frag" data-f="3"><span>Kimi K3: 2.8 trillion weights</span><span>🎮 GPU: thousands at once</span><span>it's all math</span></div>
+  <aside class="notes"><ul>
+    <li>Same numbers as the previous slide. Input = numbers from the previous layer (at the start: the token's vector).</li>
+    <li>Weights = learned in training. At inference they do not change.</li>
+    <li>Output = new numbers. They are the input of the next layer. Real models also mix information between tokens and use small non-linear steps; only tables would not be enough.</li>
+    <li>Kimi K3: 93 layers like this, 2.8 trillion weights (per token it uses only 104 billion: "mixture of experts"). GPU = thousands of multiply-adds at the same time.</li>
+  </ul></aside>
+</section>
+
+<!-- 8 SCALE ZOOM -->
+<section class="slide" data-on="zoom" data-steps="2" style="padding:0">
+  <div class="tag" style="z-index:2">for scale · square area = number of weights</div>
+  <div class="zoombox" style="position:absolute;inset:0;overflow:hidden"></div>
+  <div class="zoomend kw" style="position:absolute;right:4vw;top:12vh;z-index:2;opacity:0;transition:opacity 1s;flex-direction:column;align-items:flex-end">
+    <span>🧠 brain: ~100 trillion synapses ≈ 36 × Kimi K3</span><span>GPT · Claude · Gemini: size 🤐 secret</span><span>bigger ≠ automatically smarter</span>
+  </div>
+  <aside class="notes"><ul>
+    <li>Square area = number of weights. Each model gets its moment, then zoom out.</li>
+    <li>LeNet-5 1998: 60 thousand · AlexNet 2012: 60 million · GPT-2 2019: 1.5 billion · GPT-3 2020: 175 billion · DeepSeek V4 Pro 2026: 1.6 trillion · Kimi K3 (Moonshot AI, July 2026): 2.8 trillion = largest open model today.</li>
+    <li>Brain: ~100 trillion synapses, still ~36× more. Closed models (GPT, Claude, Gemini): companies do not tell the size.</li>
+      </ul></aside>
+</section>
+
+<!-- 9 TRANSFORMER -->
+<section class="slide" data-on="towers">
+  <div class="tag">2017 · the transformer</div>
+  <div class="row" style="gap:2vw">
+    <img src="logos/google-color.svg" style="height:9vh">
+    <div class="papers sm"><div class="pwrap" style="--r:-1deg"><div class="paper"><div class="pt">Attention Is All You Need</div><div class="pa">A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit et al. · Google</div><div class="py">2017</div></div></div></div>
+  </div>
+  <div class="row" style="align-items:flex-end;gap:5vw">
+    <div class="col" style="gap:1vh">
+      <b style="font-size:2vw">1 layer =</b>
+      <div class="blk"><span>👀 attention</span><small>tokens look at each other</small></div>
+      <div style="font-size:2.4vw">+</div>
+      <div class="blk"><span>✖️ matrices</span><small>multiply</small></div>
+    </div>
+    <div class="col"><div class="dimw">↔ 768</div><div class="row" style="align-items:flex-end;gap:.6vw"><div class="tower" data-n="12" style="--h:5.2vh;--w:1.6vw"></div><span class="dimh">↕ 12</span></div><b>GPT-1 · 2018</b></div>
+    <div class="col"><div class="dimw">↔ 7,168</div><div class="row" style="align-items:flex-end;gap:.6vw"><div class="tower" data-n="93" style="--h:40vh;--w:15vw"></div><span class="dimh">↕ 93</span></div><b>Kimi K3 · 2026</b></div>
+  </div>
+  <div class="msg u frag" style="font-size:2.4vw">„Pavel vyhrál závod. Petr <b class="amber">mu</b> pogratuloval.“ 👀 Komu?</div>
+  <div class="kw"><span>↕ layers = repeat the block</span><span>↔ width = numbers per token</span></div>
+  <aside class="notes"><ul>
+    <li>2017, Google: the Transformer. Today every LLM is a transformer. The T in GPT = Transformer.</li>
+    <li>One layer = attention (each token looks at the other tokens) + matrix multiplication + a few small steps.</li>
+    <li>"Pavel vyhrál závod. Petr mu pogratuloval." Komu? Pavlovi. Attention: the word "mu" looks back and finds Pavel.</li>
+    <li>↕ layers: how many times the block repeats. GPT-1: 12. Kimi K3: 93.</li>
+    <li>↔ width: how many numbers describe one token (its vector, from the Mikolov slide). GPT-1: 768. Kimi K3: 7,168.</li>
+    <li>Glow = one token travels up through all layers. Drawn to scale: height = layers, width = numbers per token.</li>
+  </ul></aside>
+</section>
+
+<!-- 10 TRAINING DATA -->
+<section class="slide" data-on="train">
+  <div class="tag">training data</div>
+  <h2>Feed it <span class="grad">everything</span></h2>
+  <div class="row" style="width:90vw;justify-content:space-between">
+    <div class="col srcs" style="align-items:flex-start;gap:2.2vh;font-size:2.2vw;font-weight:700">
+      <div><img src="logos/wikipedia.svg" style="height:4vh;vertical-align:middle"> Wikipedia</div>
+      <div><img src="logos/reddit.svg" style="height:4vh;vertical-align:middle"> Reddit</div>
+      <div><img src="logos/github.svg" style="height:4vh;vertical-align:middle"> GitHub</div>
+      <div>📚 books</div><div>🌐 the web</div>
+    </div>
+    <canvas class="trainc" style="width:64vw;height:50vh"></canvas>
+  </div>
+  <div class="kw"><span>DeepSeek V4 · 2026: 32 trillion tokens</span><span>≈ 4,500 × English Wikipedia</span><span class="frag">📖 1 human: ~550,000 years of reading</span></div>
+  <aside class="notes"><ul>
+    <li>DeepSeek V4 Pro (2026): "more than 32T tokens" (official model card). Largest open model that publishes its data size. Kimi K3 does not publish it.</li>
+    <li>32T tokens ≈ 24T words. English Wikipedia: 5.31 billion words (1 Dec 2026) → ≈ 4,500 ×.</li>
+    <li>One human reading 8 h a day: ~550,000 years (32T tokens ≈ 24T words; 250 words/min). Homo sapiens: ~300,000 years.</li>
+    <li>Reddit: GPT-2 (2019) data = web pages that Reddit users linked (WebText).</li>
+  </ul></aside>
+</section>
+
+<!-- 11 BACKPROP -->
+<section class="slide" data-on="backprop" data-steps="4" data-layers="4,6,6,6,3">
+  <div class="tag">backpropagation</div>
+  <h2>Learn = <span class="grad">guess · compare · nudge</span></h2>
+  <div class="row" style="gap:1.5vw">
+    <div class="msg u" style="font-size:1.8vw;width:17vw;max-width:none">The capital of Czechia is …</div>
+    <canvas class="net" style="width:44vw;height:42vh"></canvas>
+    <div class="col" style="width:16vw"><div class="bpout" style="font-size:2.6vw;font-weight:800">?</div><div class="bpstep amber" style="font-size:1.7vw;text-align:center"></div></div>
+  </div>
+  <div class="kw"><span class="cyan">→ forward</span><span class="amber">← adjust numbers</span><span>repeat × trillions</span><span class="bpcount mono">step 0</span></div>
+  <aside class="notes"><ul>
+    <li>Training task: predict the next word. Nothing more.</li>
+    <li>1 guess (blue, forward). 2 compare with the true word. 3 send the error back (orange) and change each weight a little.</li>
+    <li>Repeat for trillions of words. The knowledge goes into the weights.</li>
+  </ul></aside>
+</section>
+
+<!-- 19 PAPERS RECAP -->
+<section class="slide">
+  <div class="tag">the paper trail</div>
+  <div class="papers grid recap">
+    <div class="pwrap" style="--r:-.6deg"><div class="paper"><div class="pt">A Logical Calculus of the Ideas Immanent in Nervous Activity</div><div class="pa">McCulloch, Pitts</div><div class="py">1943</div></div></div>
+    <div class="pwrap" style="--r:.5deg"><div class="paper"><div class="pt">A Fast Learning Algorithm for Deep Belief Nets</div><div class="pa">Hinton, Osindero, Teh</div><div class="py">2006</div></div></div>
+    <div class="pwrap" style="--r:.6deg"><div class="paper"><div class="pt">Computing Machinery and Intelligence</div><div class="pa">Turing</div><div class="py">1950</div></div></div>
+    <div class="pwrap" style="--r:-.5deg"><div class="paper"><div class="pt">Recurrent neural network based language model</div><div class="pa">Mikolov et al.</div><div class="py">2010</div></div></div>
+    <div class="pwrap" style="--r:-.4deg"><div class="paper"><div class="pt">The Perceptron</div><div class="pa">Rosenblatt</div><div class="py">1958</div></div></div>
+    <div class="pwrap" style="--r:.6deg"><div class="paper"><div class="pt">ImageNet Classification with Deep CNNs</div><div class="pa">Krizhevsky, Sutskever, Hinton</div><div class="py">2012</div></div></div>
+    <div class="pwrap" style="--r:.5deg"><div class="paper"><div class="pt">Learning representations by back-propagating errors</div><div class="pa">Rumelhart, Hinton, Williams</div><div class="py">1986</div></div></div>
+    <div class="pwrap" style="--r:-.6deg"><div class="paper"><div class="pt">Efficient Estimation of Word Representations in Vector Space</div><div class="pa">Mikolov, Chen, Corrado, Dean</div><div class="py">2013</div></div></div>
+    <div class="pwrap" style="--r:-.3deg;grid-column:1/3;justify-self:center"><div class="paper"><div class="pt">Attention Is All You Need</div><div class="pa">Vaswani et al.</div><div class="py">2017</div></div></div>
+  </div>
+  <aside class="notes"><ul><li>80 years in 9 paper strips. Read the years top-down, left column then right. Hinton: Nobel Prize in Physics 2024 (with Hopfield).</li></ul></aside>
+</section>
+
+<!-- 20 TIMELINE -->
+<section class="slide">
+  <div class="tag">from lab to your laptop</div>
+  <h2>AI you can <span class="grad">use</span></h2>
+  <div class="tl">
+    <div><b>⌨️</b><span class="y">2021</span>Copilot<br>autocomplete</div>
+    <div><b>💬</b><span class="y">2022</span>ChatGPT</div>
+    <div><b>🔎</b><span class="y">2023</span>web search</div>
+    <div><b>🛠️</b><span class="y">2023</span>tool calling</div>
+    <div><b>🐎</b><span class="y">2025</span>coding<br>harnesses</div>
+    <div class="now"><b>🫵</b><span class="y">2026</span>you</div>
+  </div>
+  <aside class="notes"><ul><li>Now the practical story. Each step = a new way to use the same kind of model.</li></ul></aside>
+</section>
+
+<!-- 21 COPILOT -->
+<section class="slide" data-on="copilot">
+  <div class="tag">June 2021 · GitHub Copilot</div>
+  <h2>Autocomplete for <span class="grad">code</span></h2>
+  <div class="stage"></div>
+  <div class="editor"><div class="bar2"><i></i><i></i><i></i><span>christmas.py</span></div><pre class="code"></pre></div>
+  <div class="papers xs"><div class="pwrap" style="--r:-.6deg"><div class="paper"><div class="pt">Evaluating Large Language Models Trained on Code</div><div class="pa">M. Chen et al. (OpenAI Codex)</div><div class="py">2021</div></div></div></div>
+  <aside class="notes"><ul>
+    <li>29 June 2021: GitHub Copilot technical preview. Model: OpenAI Codex = GPT-3 trained more on GitHub code.</li>
+    <li>Gray text = suggestion. Press Tab = accept.</li>
+    <li>First a name, then a line, then a full block. Still only "next tokens".</li>
+  </ul></aside>
+</section>
+
+<!-- 22 CHATGPT -->
+<section class="slide" data-on="ago">
+  <div class="tag">30 November 2022</div>
+  <div class="big grad">ChatGPT</div>
+  <div class="chat">
+    <div class="msg u frag">Explain backpropagation like I'm 16.</div>
+    <div class="msg a frag">Imagine you throw a ball at a target and miss… 🎯</div>
+  </div>
+  <div class="kw"><span class="agotxt">🎂</span><span>1 million users in 5 days</span><span>request → response</span></div>
+  <aside class="notes"><ul>
+    <li>Launched 30 November 2022. Almost exactly 4 years ago (yesterday was the birthday).</li>
+    <li>1 million users in 5 days (Greg Brockman, 5 Dec 2022).</li>
+    <li>New: chat. You ask, it answers. Same next-token model, trained to be a helpful assistant.</li>
+  </ul></aside>
+</section>
+
+<!-- 24 TOKEN BY TOKEN -->
+<section class="slide" data-on="tokloop">
+  <div class="tag">what "thinking…" really is</div>
+  <h2>One <span class="grad">token</span> at a time</h2>
+  <div class="chips sm ctx" style="min-height:10vh;max-width:86vw"></div>
+  <div style="font-size:3.5vw">⬇ <span class="dim" style="font-size:1.6vw">everything so far</span></div>
+  <div class="model" style="padding:3vh 4vw;border-radius:2vw;border:3px solid var(--violet);background:#9b7bff1a;font-size:2.4vw;font-weight:800">🧠 model · 🎮 GPU math</div>
+  <div style="font-size:3.5vw">⬇ <span class="dim" style="font-size:1.6vw">next token</span></div>
+  <div class="nexttok mono pink" style="font-size:3vw;height:5vh"></div>
+  <div class="kw"><span class="loopn mono">loop 0</span><span>output → back into input</span><span>weights: fixed · input: grows</span></div>
+  <aside class="notes"><ul>
+    <li>The model makes only ONE token per run. Then the new token is added to the input. Run again.</li>
+    <li>"Thinking…" = this loop, hundreds or thousands of times.</li>
+    <li>Weights stay fixed after training. What changes: the input (your message + answer so far). Without tools: no internet, no calendar → it may guess the date or invent facts (hallucination).</li>
+  </ul></aside>
+</section>
+
+<!-- 26 WEB SEARCH -->
+<section class="slide">
+  <div class="tag">2023 · web search</div>
+  <h2>LLM + <span class="grad">🔎 search</span></h2>
+  <div class="row" style="font-size:2.6vw;gap:2vw">
+    <div class="msg u">question</div><span>→</span><span>🔎 web</span><span>→</span><span>📄📄📄</span><span>→</span>
+    <div class="model" style="padding:2vh 2vw;border-radius:1.5vw;border:3px solid var(--violet);background:#9b7bff1a">🧠 reads</div><span>→</span><div class="msg a">answer + 🔗</div>
+  </div>
+  <div class="tl" style="width:70vw">
+    <div><b>📄</b><span class="y">Dec 2021</span>WebGPT paper</div>
+    <div><b>🔎</b><span class="y">Feb 2023</span>Bing Chat</div>
+    <div><b>💬</b><span class="y">2024</span>ChatGPT search</div>
+  </div>
+  <div class="kw"><span>training stopped · search adds fresh info</span><span>sources 🔗</span><span>still check ✅</span></div>
+  <aside class="notes"><ul>
+    <li>Not one LLM any more: a system. Search engine + LLM.</li>
+    <li>WebGPT (Nakano et al., OpenAI, Dec 2021). Bing Chat with GPT-4: 7 Feb 2023. ChatGPT search: launched 31 Oct 2024 for paid users, for all logged-in users from 16 Dec 2024.</li>
+    <li>Example: "Who won yesterday's match?" The model cannot know (training stopped). Search puts fresh text into the input. It still can make mistakes → check sources.</li>
+  </ul></aside>
+</section>
+
+<!-- 28 WHO RUNS THE TOOL -->
+<section class="slide">
+  <div class="tag">but…</div>
+  <h2>Who <span class="grad">presses the buttons?</span></h2>
+  <div class="row" style="gap:6vw">
+    <div class="col"><div class="big">🎮</div><b style="font-size:2vw">GPU</b><span class="dim" style="font-size:1.6vw">only matrix math</span></div>
+    <div class="col frag" style="font-size:2.4vw"><span>📁 files</span><span>⚙️ compiler</span><span>▶️ run program</span><span>🎨 Photoshop</span><span>📧 email</span></div>
+    <div class="col frag"><div class="big">💻☁️</div><b style="font-size:2vw">your computer / cloud</b></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>The GPU in the data center only multiplies numbers. It cannot open your files or send your email.</li>
+    <li>A normal program on YOUR computer (or a cloud machine) must run the tools. What is it called?</li>
+  </ul></aside>
+</section>
+
+<!-- 29 HARNESS QUESTION -->
+<section class="slide">
+  <div class="huge grad">harness?</div>
+  <h3 style="font-size:7vw">🤔</h3>
+  <aside class="notes"><ul><li>Ask the class: what does "harness" mean? (Czech: postroj. Let them guess first.)</li></ul></aside>
+</section>
+
+<!-- 30 HORSE -->
+<section class="slide">
+  <div class="tag">harness = postroj</div>
+  <div class="row" style="font-size:2.4vw;gap:2vw">
+    <div class="col"><div class="big float">🐎</div><b>power</b></div><span class="big">+</span>
+    <div class="col"><div style="font-size:5vw">🪢🐴🛞</div><b>reins · collar · cart</b></div><span class="big">=</span>
+    <div class="col"><div class="big">🌾</div><b>useful work</b></div>
+  </div>
+  <div class="row frag" style="font-size:2.4vw;gap:2vw">
+    <div class="col"><div class="big float">🧠</div><b>LLM</b></div><span class="big">+</span>
+    <div class="col"><div style="font-size:5vw">📁⌨️🛠️🌐</div><b>files · terminal · tools · web</b></div><span class="big">=</span>
+    <div class="col"><div class="big">🧑‍💻</div><b>an engineer</b></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>A horse is strong, but without a harness it just runs around.</li>
+    <li>The LLM = the horse. The harness = the program on your computer: runs tools, reads files, keeps the loop going, asks you for permission.</li>
+  </ul></aside>
+</section>
+
+<!-- 27 TOOL CALLING -->
+<section class="slide" data-on="toolloop" data-steps="5">
+  <div class="tag">2023 · tool calling</div>
+  <h2>The model can ask for a <span class="grad">tool</span></h2>
+  <div class="row" style="align-items:stretch">
+    <div class="editor tc" style="width:58vw"><div class="bar2"><i></i><i></i><i></i><span>agent.py</span></div><pre class="code tcode"></pre></div>
+    <div class="col" style="width:24vw;justify-content:center"><div class="tside" style="font-size:2vw;text-align:center"></div></div>
+  </div>
+  <div class="kw frag" data-f="5" style="font-size:1.2em"><span>🤖 → 🤖 teaser: calling another agent = also a tool call</span></div>
+  <div class="papers xs" style="flex-direction:row;gap:1vw">
+    <div class="pwrap" style="--r:-.6deg"><div class="paper" style="width:42vw"><div class="pt">ReAct: Synergizing Reasoning and Acting in Language Models</div><div class="pa">S. Yao et al. · 2022</div></div></div>
+    <div class="pwrap" style="--r:.6deg"><div class="paper" style="width:42vw"><div class="pt">Toolformer: Language Models Can Teach Themselves to Use Tools</div><div class="pa">T. Schick et al. · 2023</div></div></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>13 June 2023: OpenAI "function calling" in the API.</li>
+    <li>The model does not run anything. It only writes a special marker: "please run tool X with Y".</li>
+    <li>The harness sees the marker, runs the tool, and gives the result back. Then: loop.</li>
+    <li>Teaser: a tool can also be "start another agent". The agent gives a task to a sub-agent, like a boss to a colleague. That is how big jobs get split.</li>
+  </ul></aside>
+</section>
+
+<!-- 31 HARNESSES -->
+<section class="slide">
+  <div class="tag">2025–2026 · coding harnesses</div>
+  <div class="cards">
+    <div class="card"><img src="logos/claude.svg"><div class="nm">Claude Code</div><div class="by">Anthropic · 2025</div></div>
+    <div class="card"><img src="logos/openai.svg"><div class="nm">Codex</div><div class="by">OpenAI · 2025</div></div>
+    <div class="card"><img src="logos/antigravity-icon.svg"><div class="nm">Antigravity</div><div class="by">Google · 2025</div></div>
+    <div class="card"><img src="logos/githubcopilot.svg"><div class="nm">GitHub Copilot</div><div class="by">GitHub · app & CLI</div></div>
+  </div>
+  <div class="kw"><span>📁 read & edit files</span><span>⌨️ terminal</span><span>🛠️ build & test</span><span>🌐 web</span><span>🧠 memory</span><span>🤖 sub-agents</span><span>🔒 permissions</span></div>
+  <aside class="notes"><ul>
+    <li>Claude Code: preview Feb 2025, GA May 2025. OpenAI Codex: CLI April 2025, cloud agent May 2025. Google Antigravity: preview 18 Nov 2025, desktop app May 2026. GitHub Copilot: agent mode, CLI, and the app I use today.</li>
+    <li>All of them: model + loop + tools on your machine.</li>
+  </ul></aside>
+</section>
+
+<!-- 32 MOTTO -->
+<section class="slide" data-on="bgnet">
+  <canvas id="bgnet2" class="bgc" style="position:absolute;inset:0;width:100%;height:100%;opacity:.4"></canvas>
+  <h1 style="z-index:1;font-size:5vw">A <span class="grad">senior software engineer</span><br>at your service</h1>
+  <h3 class="frag" style="z-index:1;font-size:2.8vw">…who also read all of Wikipedia 📚</h3>
+  <aside class="notes"><ul><li>My summary of AI in 2026. It waits for you to tell it what to do.</li>
+    <li>Like with any colleague: it can be wrong. You check the important results.</li></ul></aside>
+</section>
+
+<!-- 34 LOOK WHAT I DID -->
+<section class="slide">
+  <div class="row" style="gap:4vw">
+    <div class="col">
+      <svg viewBox="0 0 920 640" style="width:46vw;height:56vh;background:radial-gradient(#ffffff14 1.5px,transparent 1.5px) 0 0/28px 28px;border-radius:2vw">
+        <path d="M576,102 L747,276 L842,574 L126,514 L170,328 L362,185 Z" fill="none" stroke="#3ee6ff" stroke-width="5" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="0" to="-240" dur="4s" repeatCount="indefinite"/></path>
+        <g fill="#ffc23e"><circle cx="576" cy="102" r="12"/><circle cx="747" cy="276" r="12"/><circle cx="842" cy="574" r="12"/><circle cx="126" cy="514" r="12"/><circle cx="170" cy="328" r="12"/><circle cx="362" cy="185" r="12"/></g>
+        <g fill="#eef2ff" font-size="34" font-weight="700"><text x="595" y="95">Genoa</text><text x="680" y="325">Rome</text><text x="730" y="625">Palermo</text><text x="80" y="570">Ibiza</text><text x="10" y="315">Barcelona</text><text x="290" y="160">Marseille</text></g>
+        <text font-size="60"><animateMotion dur="12s" repeatCount="indefinite" path="M576,102 L747,276 L842,574 L126,514 L170,328 L362,185 Z"/>🚢</text>
+      </svg>
+      <div class="kw"><span>✈️ flights</span><span>🛳️ cruise</span><span>🗺️ what to do</span><span>🚌 transit</span><span>📱 app</span></div>
+    </div>
+    <div class="col" style="gap:1.2vh">
+      <div class="chips" style="flex-direction:column;align-items:center;gap:1vh">
+        <div class="chip"><b>🔎 research</b></div><div style="font-size:2.4vw">⬇</div>
+        <div class="chip" style="animation-delay:.3s"><b>✍️ draft</b></div><div style="font-size:2.4vw">⬇</div>
+        <div class="chip" style="animation-delay:.6s;--c:#4dff9a33;--cb:#4dff9a"><b>📕 Kindle</b></div>
+      </div>
+      <div class="lbl">a book on any topic</div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Two things I really did.</li>
+    <li>Holiday: 1 adult + 2 kids, late October, ship with an aquapark. It searched flights and cruises, compared prices, planned each city, and built a mobile app with public transport for each stop.</li>
+    <li>Book: I chose a topic. It researched, I steered the story, it wrote drafts and made an e-book for Kindle.</li>
+  </ul></aside>
+</section>
+
+<!-- 36 ADULT WORLD -->
+<section class="slide" data-on="snow" data-chars="📧📋📊🧾🗂️📝📅📠✉️📎">
+  <div class="snow"></div>
+  <div class="tag">welcome to the adult world</div>
+  <h2 style="z-index:1">Business = <span class="grad">boring tasks</span></h2>
+  <div class="kw" style="z-index:1"><span>📝 forms</span><span>📧 emails</span><span>📊 presentations</span><span>🧾 bureaucracy</span><span>📅 planning</span><span>📄 reports</span></div>
+  <div class="meme frag" style="z-index:1">all of this → 🤖 automate</div>
+  <h2 class="frag" style="font-size:3.4vw;z-index:1">The world needs <span class="grad">software &amp; automation</span></h2>
+  <h3 class="frag" style="font-size:2.4vw;z-index:1">it just didn't know · or it was too expensive</h3>
+  <aside class="notes"><ul><li>Every business (also local ones) has planning, paperwork, coordination. Before: custom software was too expensive. Now: you can build it.</li>
+    <li>Adult work is full of forms, emails, slides, reports. Most of it is text. Text = what LLMs are good at.</li></ul></aside>
+</section>
+
+<!-- 38 KEEP vs DELEGATE -->
+<section class="slide">
+  <div class="tag">you decide</div>
+  <div class="row" style="gap:8vw;align-items:flex-start">
+    <div class="col"><div class="big">🧠</div><h2 style="font-size:3vw">keep</h2><div class="kw" style="flex-direction:column"><span>❤️ taste</span><span>⚖️ judgment</span><span>👀 body language</span><span>🤝 trust</span></div></div>
+    <div class="col frag"><div class="big">🤖</div><h2 style="font-size:3vw">AI drafts · you check</h2><div class="kw" style="flex-direction:column"><span>📝 notes</span><span>📄 reports</span><span>📋 assessments</span><span>📧 emails</span></div></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Choose which parts of the intelligence stay yours: taste, judgment, how people talk (not only what they say).</li>
+    <li>Give the rest to an AI that listened the whole time: write the report, the assessment, the email.</li>
+  </ul></aside>
+</section>
+
+<!-- 39 CHRISTMAS -->
+<section class="slide" data-on="snow" data-chars="❄❅❆">
+  <div class="snow"></div>
+  <div class="tag">🎄 a Christmas wish</div>
+  <h2 style="z-index:1">Ask for a <span class="grad">harness</span> 🎁</h2>
+  <div class="cards" style="z-index:1">
+    <div class="card"><img src="logos/claude.svg"><div class="nm">Claude Pro</div><div class="pr">$20<span style="font-size:1.4vw">/mo</span></div><div class="by">incl. Claude Code</div></div>
+    <div class="card"><img src="logos/chatgpt.svg"><div class="nm">ChatGPT Plus</div><div class="pr">$20<span style="font-size:1.4vw">/mo</span></div><div class="by">incl. Codex</div></div>
+    <div class="card"><img src="logos/githubcopilot.svg"><div class="nm">GitHub Copilot Pro</div><div class="pr">$10<span style="font-size:1.4vw">/mo</span></div><div class="by">🎓 free for verified students</div></div>
+  </div>
+  <div class="src" style="z-index:1">prices: USD, Dec 2026 · Claude Pro $17/mo if paid yearly</div>
+  <aside class="notes"><ul>
+    <li>When family asks "what do you want for Christmas?": a harness subscription.</li>
+    <li>Prices checked 1 Dec 2026: Claude Pro $20 (or $17/mo yearly), ChatGPT Plus $20, GitHub Copilot Pro $10. Copilot Student: free with GitHub Education (needs student verification).</li>
+  </ul></aside>
+</section>
+
+<!-- 41 GAME -->
+<section class="slide">
+  <div class="tag">build your own game</div>
+  <h2>Ever dreamt of <span class="grad">your own game?</span></h2>
+  <div class="row" style="gap:5vw">
+    <div class="col" style="align-items:flex-start;font-size:2.4vw;gap:1.8vh">
+      <b style="font-size:6vw" class="grad">Go for it! 🎮</b>
+      <span>🌐 runs in browser</span><span>🗺️ your town · your school</span><span>💡 your rules</span><span>⏱️ start tonight</span>
+      <span class="dim" style="font-size:2vw">(steal ideas, not cars 😇)</span>
+      <span class="dim" style="font-size:1.8vw">also: 🗓️ family planning · 🏪 family business · 🧑‍🏫 learning tutor</span>
+    </div>
+    <div style="position:relative;width:34vw;height:34vw;border-radius:2vw;overflow:hidden;background:#2b4a2b;
+      background-image:linear-gradient(#555 0 0),linear-gradient(#555 0 0),linear-gradient(#555 0 0),linear-gradient(#555 0 0);
+      background-size:100% 12%,12% 100%,100% 12%,12% 100%;background-position:0 15%,15% 0,0 85%,85% 0;background-repeat:no-repeat">
+      <span style="position:absolute;left:38%;top:38%;font-size:5vw">🏫</span>
+      <span style="position:absolute;left:2%;top:30%;font-size:3vw">🏭</span>
+      <span style="position:absolute;left:38%;top:1%;font-size:3vw">⛪</span>
+      <span style="position:absolute;left:65%;top:62%;font-size:3vw">🍕</span>
+      <span class="car" style="position:absolute;font-size:3.4vw">🚗</span>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Models follow ideas very well. Describe the game, it builds it. Then you play, and ask for changes.</li>
+    <li>Optional joke: GTA VI came out 19 Nov 2026 after 13 years and needs a PS5. Yours: tonight, in the browser, on the map of your school. Steal ideas, not cars.</li>
+  </ul></aside>
+</section>
+
+<!-- 43 Q&A -->
+<section class="slide">
+  <div class="huge grad">Q &amp; A</div>
+  <h3 style="font-size:7vw">🙋</h3>
+  <aside class="notes"><ul><li>Questions.</li></ul></aside>
+</section>
+
+<!-- 44 MOTTO AGAIN -->
+<section class="slide" data-on="bgnet">
+  <canvas class="bgc" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"></canvas>
+  <h1 style="z-index:1;font-size:5vw">Your <span class="grad">senior engineer</span><br>is waiting.</h1>
+  <h3 style="z-index:1">tell it what to do 🫵</h3>
+  <aside class="notes"><ul><li>Back to the start. Thank you.</li></ul></aside>
+</section>
+
+<!-- B1 VIBE CODING -->
+<section class="slide" data-bonus>
+  <div class="tag">bonus · Feb 2025</div>
+  <div class="huge grad" style="font-size:10vw">vibe coding</div>
+  <div class="meme" style="font-family:Georgia,serif;text-transform:none;font-size:2.4vw;max-width:76vw;transform:rotate(-1deg)">“There's a new kind of coding I call ‘vibe coding’, where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.”<div style="font-size:1.6vw;margin-top:1vh;font-style:italic">— Andrej Karpathy, 2 Feb 2025</div></div>
+  <div class="kw frag"><span>💬 describe</span><span>🤖 AI builds</span><span>🎮 you play</span><span>🔁 "change this…"</span></div>
+  <aside class="notes"><ul>
+    <li>Karpathy (OpenAI co-founder, ex-Tesla AI) named it: you just describe what you want, the AI writes all the code, you do not even read it.</li>
+    <li>The loop: describe → AI builds → you play → you ask for changes. You do not need to know how to program to start.</li>
+    <li>Fine for games and personal tools. For banks, hospitals, school grades: no. There someone must read and check the code.</li>
+  </ul></aside>
+</section>
+
+<!-- B2 ONE-SHOT PROMPTS -->
+<section class="slide" data-bonus>
+  <div class="tag">bonus · try it tonight</div>
+  <h2>One <span class="grad">sentence</span> → a game</h2>
+  <div class="col mono" style="gap:1.6vh;font-size:2vw;align-items:flex-start">
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">👻 Build Pac-Man on the town map of Česká Lípa.</div>
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">🔫 Build a Three.js 3D shooter in our school. Floor plan attached.</div>
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">🐱 Build Flappy Bird where the bird is my cat. Photo attached.</div>
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">🧠 Make a quiz game from my biology notes, with a class leaderboard.</div>
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">🗺️ Build a GeoGuessr of our town from these 20 photos.</div>
+    <div class="msg u frag" style="max-width:none;align-self:flex-start">🚀 Make a 2-player space battle for one keyboard.</div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Each line is a real first prompt. Paste it into a harness, get a playable first version, then ask for changes.</li>
+    <li>Attach your own stuff: a floor plan photo, your cat, your notes, your photos. That makes it yours.</li>
+    <li>Ask the class: which one would you try first? What would you build?</li>
+    <li>Honest note: "one prompt" gives a first version. The fun part is the next 20 prompts.</li>
+  </ul></aside>
+</section>
+
+<!-- B3 OLD GAMES -->
+<section class="slide" data-bonus>
+  <div class="tag">bonus · old games</div>
+  <h2>Bring back <span class="grad">old games</span> 🕹️</h2>
+  <div class="row" style="gap:3vw">
+    <div class="card" style="width:28vw"><div class="big" style="font-size:6vw">🏂</div><div class="nm">Snowboard Kids · N64</div><div class="by">100% decompiled · 84 days · with AI agents</div></div>
+    <div class="card" style="width:28vw"><div class="big" style="font-size:6vw">💾</div><div class="nm">1997 DOS game</div><div class="by">binary → browser · 34 hours of Claude work</div></div>
+  </div>
+  <div class="msg u mono frag" style="font-size:2.1vw;max-width:none">🎯 Decompile my old game and add a mission where I …</div>
+  <div class="kw frag"><span>only games you own</span><span>for yourself</span></div>
+  <aside class="notes"><ul>
+    <li>Decompile = turn the finished program back into readable code. Before: years of work for experts.</li>
+    <li>Snowboard Kids (Nintendo 64): fully decompiled in 84 days (Aug 2026), helped by AI coding agents.</li>
+    <li>A 1997 MS-DOS game: Claude read only the compiled program (no source), wrote a 166,000-word specification, and rebuilt it as a browser game: 34 hours of work over 6 days (Christoph Janz, Nov 2026).</li>
+    <li>Your idea: take an old game you own and add your own mission. Respect copyright: for yourself, not for sale.</li>
+  </ul></aside>
+</section>
+
+<div id="notes"></div>
+<div id="progress"></div>
+<div id="counter"></div>
+<script src="deck.js"></script>
+</body>
+</html>
