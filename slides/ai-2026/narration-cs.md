@@ -1,6 +1,6 @@
 # Úvod do AI v roce 2026 – průvodní slovo
 
-Značky: **[▶]** = další klik (další slajd nebo další prvek na slajdu). *Kurzíva* = pokyn pro vás, nečte se. Čas v závorce = délka bloku při klidném tempu. Celkem cca 33 min + 5 min otázky.
+Značky: **[▶]** = další klik (další slajd nebo další prvek na slajdu). *Kurzíva* = pokyn pro vás, nečte se. Čas v závorce = délka bloku při klidném tempu. Celkem cca 35 min + 5 min otázky.
 
 ---
 
@@ -18,7 +18,15 @@ Ale začneme od začátku. Od mozku.
 [▶]
 
 ### S2 · AI = Artificial Intelligence
-Umělá inteligence není nová věc. Už v roce 1950 napsal Alan Turing článek, který začíná otázkou: můžou stroje myslet? A v roce 1955 skupina vědců poprvé použila pojem „artificial intelligence“. Mysleli si, že za jedno léto vyřeší velkou část problému. Trvalo to sedmdesát let a hotovo není dodnes. Mezi tím přišly takzvané AI zimy: lidé byli zklamaní, peníze na výzkum došly a o umělé inteligenci se léta skoro nemluvilo. Neuronové sítě byly dlouho považované za slepou uličku. Pomohly jim až rychlejší počítače, víc dat a lepší způsoby, jak sítě učit.
+Umělá inteligence není nová věc. Od kdy myslíte, že se jí vědci věnují? *(Nechat hádat.)*
+
+[▶]
+
+Od padesátých let.
+
+[▶]
+
+V roce 1950 napsal Alan Turing článek, který začíná otázkou: můžou stroje myslet? A v roce 1955 skupina vědců poprvé použila pojem „artificial intelligence“. Mysleli si, že za jedno léto vyřeší velkou část problému. Trvalo to sedmdesát let a hotovo není dodnes. Mezi tím přišly takzvané AI zimy: lidé byli zklamaní, peníze na výzkum došly a o umělé inteligenci se léta skoro nemluvilo. Neuronové sítě byly dlouho považované za slepou uličku. Pomohly jim až rychlejší počítače, víc dat a lepší způsoby, jak sítě učit.
 
 Zvedněte ruku, kdo tento týden použil ChatGPT, Gemini nebo něco podobného.
 
@@ -28,7 +36,11 @@ Skoro všichni. A kdo to použil na úkol do školy? …To nemusíte hlásit.
 
 [▶]
 
-Tomu, co používáte, se odborně říká LLM. Large Language Model, velký jazykový model. A jeho skutečná superschopnost je jedna: rozumí jazyku. Rozumí tomu, co myslíte, i když to napíšete špatně, česky, anglicky, napůl. Všechno ostatní, co dnes uvidíte, jsme kolem téhle schopnosti postavili.
+Tomu, co používáte, se odborně říká LLM. Víte někdo, co ta zkratka znamená? *(Nechat hádat.)*
+
+[▶]
+
+Large Language Model, velký jazykový model. A jeho skutečná superschopnost je jedna: rozumí jazyku. Rozumí tomu, co myslíte, i když to napíšete špatně, česky, anglicky, napůl. Všechno ostatní, co dnes uvidíte, jsme kolem téhle schopnosti postavili.
 
 [▶]
 
@@ -37,7 +49,15 @@ Vědci se od začátku snažili napodobit mozek. Tak se podívejme, jak funguje 
 
 Dendrity, ty větvičky vlevo, sbírají signály od ostatních neuronů. Tělo buňky je sečte. Když je součet dost velký, neuron vystřelí a signál běží po axonu dál. Na konci jsou synapse, spojení s dalšími neurony. A každá synapse má nějakou sílu. Některá spojení jsou silná, jiná slabá.
 
-Učení v mozku je hlavně tohle: synapse mění svou sílu. Když se něco opakovaně učíte, některá spojení zesílí. V hlavě máte asi 86 miliard neuronů a zhruba 100 bilionů synapsí. To číslo si zapamatujte, ještě se k němu vrátíme.
+Učení v mozku je hlavně tohle: synapse mění svou sílu. Když se něco opakovaně učíte, některá spojení zesílí. Kolik neuronů máte v hlavě? *(Nechat hádat.)*
+
+[▶]
+
+Asi 86 miliard. A kolik je mezi nimi spojení, synapsí? *(Nechat hádat.)*
+
+[▶]
+
+Zhruba 100 bilionů. To číslo si zapamatujte, ještě se k němu vrátíme.
 
 [▶]
 
@@ -110,12 +130,16 @@ Můžete s nimi dokonce počítat. Vezmete vektor „král“, odečtete „muž
 
 [▶]
 
-Nejbližší slovo je „královna“. Tohle jsem si sám spočítal na skutečných datech. Stejně tak Paříž minus Francie plus Česko vyjde Praha. Nikdo modelu neřekl, co je král nebo hlavní město. Vyčetl si to sám z toho, jak se slova používají.
+Nejbližší slovo je „královna“. Tohle jsem si sám spočítal na skutečných datech. Nikdo modelu neřekl, co je král nebo hlavní město. Vyčetl si to sám z toho, jak se slova používají.
 
 [▶]
 
 ### S11 · Počítání s významem
-Tady je to vidět i na obrázku. Ty šipky mají stejný směr: od muže k ženě, od krále ke královně. A vpravo od země k hlavnímu městu: Francie k Paříži, Itálie k Římu, a když stejnou šipku přiložíte k Česku, ukáže na Prahu. Význam je v těch číslech schovaný jako směr.
+Tady je to vidět i na obrázku. Ty šipky mají stejný směr: od muže k ženě, od krále ke královně. A vpravo od země k hlavnímu městu: Francie k Paříži, Itálie k Římu, Německo k Berlínu. A když stejnou šipku přiložíte k Česku? *(Nechat hádat.)*
+
+[▶]
+
+Praha. Význam je v těch číslech schovaný jako směr.
 
 [▶]
 
@@ -134,6 +158,14 @@ První výstup: dvakrát nula celá pět, plus jedna krát jedna, plus tři krá
 [▶]
 
 Druhý výstup stejně, jen s druhým sloupcem. Vyjde čtyři a půl. Tahle dvě čísla jdou do další vrstvy a tam se to celé opakuje.
+
+[▶]
+
+Pořád stejný pohyb: řádek krát sloupec, a pak všechno sečíst. Víte, jak se tomu v matematice říká? *(Nechat hádat.)*
+
+[▶]
+
+Skalární součin. Pro každý sloupec jeden.
 
 [▶]
 
@@ -157,6 +189,8 @@ Pamatujete na těch sto bilionů synapsí v mozku? Mozek má pořád asi třicet
 [▶]
 
 ### S15 · Transformer
+Zatím jsme sledovali jeden token, jak jde nahoru vrstvami. Jenže věta má tokenů hodně. Co je propojí?
+
 V roce 2017 přišel v Googlu nápad, kterému se říká transformer. Používá ho skoro každý dnešní jazykový model. To T v GPT znamená právě transformer.
 
 Klíčová věc je „attention“, pozornost. Každý token se dívá na ostatní tokeny ve větě.
@@ -168,6 +202,10 @@ Příklad: „Pavel vyhrál závod. Petr mu pogratuloval.“ Komu pogratuloval? 
 A ty věže? Výška je počet vrstev. Šířka je počet čísel ve vektoru jednoho tokenu. GPT-1 v roce 2018 měl 768 čísel, Kimi K3 má 7 168.
 
 Tenhle blok, pozornost a tabulky, se pak opakuje. Kimi K3 ho má devadesát třikrát nad sebou.
+
+[▶]
+
+A každý token v konverzaci má vlastní takovou věž. Stojí vedle sebe. Attention je jediné místo, kde se věže dívají na sebe. Kolik věží se vejde vedle sebe, tomu se říká kontextové okno. Proto je i chat s AI jednou „plný“ a začne zapomínat začátek.
 
 Dobře. Takže víme, jak model počítá. Ale odkud ty miliardy vah vůbec vzal?
 
@@ -182,9 +220,11 @@ Z textů. Z obrovského množství textů. Wikipedie, Reddit, GitHub, knihy, vel
 
 Model DeepSeek V4 se učil na 32 bilionech tokenů. To je asi čtyři a půl tisíce celých anglických Wikipedií.
 
+Kdybyste to chtěli přečíst vy, osm hodin denně, každý den včetně víkendů, kolik let by vám to trvalo? *(Nechat hádat.)*
+
 [▶]
 
-Kdybyste to chtěli přečíst vy, osm hodin denně, každý den včetně víkendů, trvalo by vám to zhruba 550 tisíc let. Homo sapiens přitom existuje asi 300 tisíc let. Takže žádný člověk nikdy nepřečetl tolik, kolik přečetl tenhle model. Mimochodem, jestli se smí na textech z internetu trénovat bez souhlasu autorů, se dodnes řeší u soudů.
+Zhruba 550 tisíc let. Homo sapiens přitom existuje asi 300 tisíc let. Takže žádný člověk nikdy nepřečetl tolik, kolik přečetl tenhle model. Mimochodem, jestli se smí na textech z internetu trénovat bez souhlasu autorů, se dodnes řeší u soudů.
 
 [▶]
 
@@ -239,7 +279,11 @@ A pak 30. listopadu 2022 přišel ChatGPT. Skoro přesně před čtyřmi lety. V
 
 [▶] [▶]
 
-Za pět dní měl milion uživatelů. Model nebyl úplně nový. Nová byla forma: chat. Zeptáte se, dostanete odpověď, a můžete se doptat. Školy tehdy řešily, jestli ho zakázat. Dneska ho používáte skoro všichni. Lidi s ním psali básně, slohovky, e-maily, recepty. A poprvé si běžný člověk mohl s počítačem normálně povídat.
+Kolik lidí ho podle vás zkusilo za prvních pět dní? *(Nechat hádat.)*
+
+[▶]
+
+Milion. Model nebyl úplně nový. Nová byla forma: chat. Zeptáte se, dostanete odpověď, a můžete se doptat. Školy tehdy řešily, jestli ho zakázat. Dneska ho používáte skoro všichni. Lidi s ním psali básně, slohovky, e-maily, recepty. A poprvé si běžný člověk mohl s počítačem normálně povídat.
 
 [▶]
 
@@ -341,14 +385,14 @@ Takže moje shrnutí AI v roce 2026: máte k dispozici seniorního softwarového
 
 ## Blok 6 · Co s tím (cca 4 min)
 
-### S30 · Co jsem s tím udělal
-Dva příklady, které jsem opravdu dělal.
+### S30 · Osobní software
+Tohle jsem opravdu dělal. Na slajdu je moje zadání: najdi nejlepší kombinaci ze sedmi lodí, šesti přístavů a pěti letišť. Jeden dospělý, dvě děti, konec října, a loď musí mít aquapark.
 
-Dovolená. Jeden dospělý, dvě děti, konec října, a loď musí mít aquapark aspoň se dvěma tobogány. Řekl jsem to AI normálně, jako cestovní kanceláři. Ona hledala plavby a letenky, porovnala ceny a lodě, zjistila, které aquaparky fungují i v říjnu, a pro každé město naplánovala, co tam dělat. Nakonec mi postavila mobilní aplikaci, kde je u každého přístavu, jak se dostat městskou dopravou do centra.
+Řekl jsem to AI normálně, jako cestovní kanceláři. Ona hledala plavby a letenky, porovnala ceny, naplánovala každé město a spojila letadlo, loď a městskou dopravu do jednoho plánu. Nakonec mi postavila mobilní aplikaci, kde je u každého přístavu, jak se dostat do centra.
 
-A nebylo to všechno napoprvé. Několikrát jsem musel říct: „Ne, tahle loď v říjnu vůbec nepluje,“ nebo „Tenhle aquapark je jen bazén, to nechci.“ Upřesnil jsem zadání a jelo se dál. Přesně tak to funguje: vy řídíte, AI maká.
+A nebylo to napoprvé. Několikrát jsem musel říct: „Ne, tahle loď v říjnu vůbec nepluje.“ Upřesnil jsem zadání a jelo se dál. Vy řídíte, AI maká.
 
-Kniha. Vybral jsem si téma, AI ho prozkoumala, já jsem řídil, o čem kniha bude, a nakonec z toho byla e-kniha do Kindlu. Takhle se můžete naučit cokoli: napište si knihu přesně pro sebe. Přesně na vaší úrovni. Jen důležitá tvrzení si ověřte, i přesvědčivě napsaná kniha může obsahovat nesmysly.
+Tomu říkám osobní software. Program pro jednoho člověka, na jeden týden. Dřív by vám ho nikdo nenapsal, bylo by to moc drahé. Teď si ho postavíte za večer.
 
 Ale nejvíc mě baví jiná věc.
 
@@ -376,7 +420,9 @@ Vy přijdete do práce s čerstvýma očima. Uvidíte, jak otravná ta práce je
 [▶]
 
 ### S32 · Co si nechat a co svěřit AI
-Ale musíte se rozhodnout, kterou část inteligence si necháte. Váš vkus. Váš úsudek. Řeč těla: jak lidé mluví, nejen co říkají. A důvěru.
+*(Ukázat na citát a nechat dočíst.)* „Člověka AI nenahradíš.“ Staré kanibalské rčení. *(Pauza na smích.)*
+
+Ale vážně. Musíte se rozhodnout, kterou část inteligence si necháte. Váš vkus. Váš úsudek. Řeč těla: jak lidé mluví, nejen co říkají. A důvěru.
 
 [▶]
 

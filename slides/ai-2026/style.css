@@ -177,3 +177,5 @@ h1,h2,h3,.kw,.cards,.meme{position:relative}
 .vec b{width:1.6vw;height:6vh;border-radius:.3vw}
 .col:has(>.dimw)>b{font-size:2.2vw}
 .slide[data-chars^="📧"] .snow i{opacity:.25}
+.q>b{display:none}.q.on>b{display:inline}.q.on>i{display:none}
+.q,.q>i{font-style:normal;}.q>i{color:var(--amber);font-weight:900}
