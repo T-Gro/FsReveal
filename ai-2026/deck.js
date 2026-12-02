@@ -3,7 +3,7 @@ const notesEl = document.getElementById('notes');
 const dpr = window.devicePixelRatio || 1;
 let cur = 0, step = 0, stopHook = null;
 
-const fragsOf = s => { let auto = 0; return [...s.querySelectorAll('.frag')].map(e => ({ e, f: e.dataset.f ? +e.dataset.f : ++auto })); };
+const fragsOf = s => { let auto = 0; return [...s.querySelectorAll('.frag, .q')].map(e => ({ e, f: e.dataset.f ? +e.dataset.f : ++auto })); };
 const maxStep = s => Math.max(+s.dataset.steps || 0, ...fragsOf(s).map(x => x.f));
 
 function applyStep() {
@@ -270,32 +270,39 @@ const hooks = {
 
   vecs(s) {
     const NS = 'http://www.w3.org/2000/svg';
-    function plot(svg, pts, arrows, res) {
+    function plot(svg, pts, arrows, res, answer) {
       svg.innerHTML = `<defs>${['#3ee6ff', '#ffc23e', '#ff4fd8', '#8b95c9'].map((c, i) => `<marker id="m${i}${svg.classList[0]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>`;
       const xs = Object.values(pts).map(p => p[0]).concat(res[0]), ys = Object.values(pts).map(p => p[1]).concat(res[1]);
       const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       const X = x => 60 + (x - x0) / (x1 - x0) * 360, Y = y => 400 - (y - y0) / (y1 - y0) * 360;
       const add = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
-      arrows.forEach(([a, b, ci, delay, dash], i) => {
+      const arrow = ([a, b, ci, delay]) => {
         const A = pts[a] || a, B = pts[b] || b;
         const ln = add('line', { x1: X(A[0]), y1: Y(A[1]), x2: X(B[0]), y2: Y(B[1]), stroke: ['#3ee6ff', '#ffc23e', '#ff4fd8', '#8b95c9'][ci], 'stroke-width': ci === 3 ? 2 : 4, 'marker-end': `url(#m${ci}${svg.classList[0]})` });
         const L = Math.hypot(X(B[0]) - X(A[0]), Y(B[1]) - Y(A[1]));
         ln.style.strokeDasharray = L; ln.style.strokeDashoffset = L;
         ln.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 900, delay: delay * 1000, fill: 'forwards' });
-      });
+      };
+      arrows.slice(0, -1).forEach(arrow);
+      const hidden = [];
       for (const [w, [x, y]] of Object.entries(pts)) {
         add('circle', { cx: X(x), cy: Y(y), r: 7, fill: '#eef2ff' });
-        add('text', { x: X(x) + 10, y: Y(y) - 10, fill: '#eef2ff', 'font-size': 22, 'font-weight': 700 }, w);
+        const t = add('text', { x: X(x) + 10, y: Y(y) - 10, fill: '#eef2ff', 'font-size': 22, 'font-weight': 700 }, w);
+        if (w === answer) { t.setAttribute('opacity', 0); hidden.push(t); }
       }
       const star = add('text', { x: X(res[0]) - 14, y: Y(res[1]) + 12, 'font-size': 34, opacity: 0 }, '⭐');
-      star.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: arrows.at(-1)[3] * 1000 + 900, fill: 'forwards' });
+      const fadeIn = (e, delay) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay, fill: 'forwards' });
+      return () => { arrow([...arrows.at(-1).slice(0, 3), 0]); fadeIn(star, 900); hidden.forEach(t => fadeIn(t, 900)); };
     }
     const P1 = { king: [-1.77, 2.15], queen: [1.44, 2.08], man: [-.36, -2.61], woman: [1.88, -2.54], prince: [-.54, 1.73], princess: [2.19, 1.73], boy: [.63, -2.09], girl: [2.11, -2.13] };
     const r1 = [-1.77 + .36 + 1.88, 2.15 + 2.61 - 2.54];
-    plot(s.querySelector('.vp1'), P1, [['man', 'woman', 0, .3], ['man', 'king', 1, 1.3], ['king', r1, 2, 2.3]], r1);
+    const show1 = plot(s.querySelector('.vp1'), P1, [['man', 'woman', 0, .3], ['man', 'king', 1, 1.3], ['king', r1, 2, 2.3]], r1, 'queen');
     const P2 = { paris: [-1.02, 3.01], france: [2.16, 3.28], rome: [-.93, .77], italy: [2.41, 1.17], berlin: [-.96, .1], germany: [1.96, .58], prague: [-.9, -1.47], czech: [2.83, -2.13] };
     const r2 = [-1.02 - 2.16 + 2.83, 3.01 - 3.28 - 2.13];
-    plot(s.querySelector('.vp2'), P2, [['france', 'paris', 0, .3], ['italy', 'rome', 3, 1], ['germany', 'berlin', 3, 1.4], ['czech', r2, 2, 2.2]], r2);
+    const show2 = plot(s.querySelector('.vp2'), P2, [['france', 'paris', 0, .3], ['italy', 'rome', 3, 1], ['germany', 'berlin', 3, 1.4], ['czech', r2, 2, 2.2]], r2, 'prague');
+    show1();
+    let shown = false;
+    return loop(() => { if (!shown && +s.dataset.step) { shown = true; show2(); } });
   },
 
   snow(s) {
