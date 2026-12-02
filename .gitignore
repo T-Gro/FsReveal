@@ -185,3 +185,7 @@ docs
 .fake/
 FSharp.Formatting.svclog
 _NCrunch*
+*.m4a
+*.mp3
+*.wav
+audio/
